@@ -1,3 +1,7 @@
+# On Linux (Streamlit Community Cloud) install CPU-only PyTorch wheels
+# instead of the multi-GB CUDA build that sentence-transformers pulls in.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.11.0+cpu; sys_platform == "linux"
 pandas>=2.2.0
 numpy>=1.26.0
 pyarrow>=15.0.0
@@ -8,4 +12,3 @@ pydantic>=2.7.0
 requests>=2.31.0
 python-dotenv>=1.0.1
 streamlit>=1.40.0
-pytest>=8.0.0

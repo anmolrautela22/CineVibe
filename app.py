@@ -215,6 +215,16 @@ def load_upcoming_banner() -> list[UpcomingMovie]:
 
 @st.cache_resource(show_spinner="Loading cinema intelligence engine...")
 def load_recommender() -> MovieRecommender:
+    # Deployed catalog (top 20k movies, committed to the repo) if present,
+    # otherwise the full local catalog built by src.build_index.
+    from pathlib import Path
+
+    deploy_dir = Path("data/deploy")
+    if (deploy_dir / "movies.parquet").exists() and (deploy_dir / "movies.index").exists():
+        return MovieRecommender(
+            parquet_path=deploy_dir / "movies.parquet",
+            index_path=deploy_dir / "movies.index",
+        )
     return MovieRecommender()
 
 
